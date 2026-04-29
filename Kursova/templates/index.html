@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Веб-нотатник</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>📝 Веб-нотатник</header>
+
+<div class="container">
+
+    <a class="btn" href="/create">+ Створити нотатку</a>
+
+    <div style="margin-top:20px;">
+        {% for note in notes %}
+        <div class="note">
+            <p>{{ note.content }}</p>
+
+            <div class="actions">
+                <a href="/edit/{{ note.id }}">✏️ Редагувати</a>
+                <a href="/delete/{{ note.id }}">🗑 Видалити</a>
+                <a href="/note/{{ note.public_id }}">🔗 Поділитися</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>
